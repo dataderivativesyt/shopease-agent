@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16
+    container_name: shopease-db
+    environment:
+      POSTGRES_USER: shopease
+      POSTGRES_PASSWORD: shopease
+      POSTGRES_DB: shopease
+    ports:
+      - "5432:5432"
+    volumes:
+      # SQL files here run once, on the very first start (empty volume).
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shopease -d shopease"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

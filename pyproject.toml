@@ -1,0 +1,21 @@
+[project]
+name = "shopease-agent"
+version = "0.1.0"
+description = "Production AI Agents series: ShopEase orders agent"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40",
+    "psycopg[binary]>=3.2",
+    "python-dotenv>=1.0",
+    "pydantic>=2.7",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.6",
+    "pytest>=8.0",
+]
+
+[tool.ruff]
+line-length = 100
